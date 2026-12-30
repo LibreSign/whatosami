@@ -2,9 +2,23 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 version: 2
-updates:
-  # Maintain dependencies for Composer
-  - package-ecosystem: "composer" # See documentation for possible values
-    directory: "/" # Location of package manifests
+
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
-      interval: "daily"
+      interval: daily
+
+updates:
+  - package-ecosystem: composer
+    directories:
+      - /
+      - /vendor-bin/coding-standard
+      - /vendor-bin/phpunit
+      - /vendor-bin/psalm
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
